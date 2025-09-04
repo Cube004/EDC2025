@@ -1,0 +1,58 @@
+# Vision Measurement GUI Parameters
+vision_measurement_gui_node:
+  ros__parameters:
+    # Camera Topic Configuration
+    images_topic1: "/debug_img"
+    images_topic2: "/debug_img_canny"
+    images_topic3: "/debug_img_warp"
+    images_topic4: "/camera4/image_raw"
+    
+    # parameterControls
+    # 说明，目标节点名称/参数  则尝试从目标节点的参数服务器中获取参数
+    # 如果是  参数 则自身作为参数服务器 维护变量
+    
+    parameters:
+      parameter1:
+        display_name: "曝光时间"
+        param_path: "hik_camera_ros2_driver/exposure_time"
+        range: [100, 50000]
+
+      parameter2:
+        display_name: "曝光增益"
+        param_path: "hik_camera_ros2_driver/gain"
+        range: [1, 16]
+        
+      parameter3:
+        display_name: "纸张短边"
+        param_path: "detect_cpp/paper_SHORT"
+        range: [0, 3000]
+
+      parameter4:
+        display_name: "边缘检测阈值2"
+        param_path: "detect_cpp/Canny_threshold2"
+        range: [0, 3000]
+
+      # 留空，随时自定义
+      parameter5:
+        display_name: "纸张长边"
+        param_path: "detect_cpp/paper_LONG"
+        range: [0, 3000]
+
+    # Camera Parameter Control
+    # camera_node_name: "hik_camera_ros2_driver"
+    
+    # Display Settings
+    display:
+      fullscreen: true
+      fps: 30
+      
+    # Measurement Settings
+    measurement:
+      unit: "mm"  # Units for measurements (mm, cm, m)
+      calibration_factor: 1.0
+      
+    # UI Settings
+    ui:
+      show_fps: true
+      show_process_time: true
+      auto_scale_images: true

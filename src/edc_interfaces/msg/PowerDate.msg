@@ -1,0 +1,5 @@
+float32 realtime_current_value  # 实时电流 (A)
+float32 max_current_value       # 最大电流 (A)
+float32 voltage_value           # 电压 (V)
+float32 realtime_power_value    # 实时功率 (W)
+float32 max_power_value         # 最大功率 (W)

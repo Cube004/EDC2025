@@ -1,0 +1,15 @@
+/detect_cpp:
+  ros__parameters:
+
+    paper_LONG: 257.                      # 识别边框长的一边的长度，单位毫米
+    paper_SHORT: 170.                     # 识别边框短的一边的长度，单位毫米
+    Canny_threshold1: 25.           # canny 边缘检测阈值
+    Canny_threshold2: 75.          # canny 边缘检测阈值
+    brightness_threshold: 100       # 内边缘的平均亮度
+    edge_width: 5                   # 内边缘检测宽度（像素）,筛选边框线用
+    parallelThreshold: 0.1          # 识别矩形用的矩形对边的夹角误差，弧度制
+    aspectRatioThreshold: 2.        # 矩形识别用的长宽比，用于边框和基础题矩形识别
+    border_canny: false              # 可视化边框检测的 canny 图
+    imgWarp: false                   # 透视变换后的图，a4纸，可以看识别物的可视化
+    dx: 15                          # 重叠矩形检测用，重叠时只识别到一个的话可以尝试拉高该值
+    errors: 20.                      # pnp 测距稳态误差，实际测得的 D 总和算出来的有一个差值

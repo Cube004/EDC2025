@@ -1,0 +1,44 @@
+services:
+  hik_ros2:
+    build:
+      context: .
+      dockerfile: dockerfile
+    container_name: container
+    
+    # 容器中的端口直接在宿主机上开放
+    network_mode: host
+    # USB设备访问权限
+    privileged: true
+    devices:
+      - /dev:/dev  # 映射所有设备
+    # 卷挂载
+    volumes:
+      - ./src:/root/ros2_ws/src:rw  # 源代码目录挂载
+      - /dev/bus/usb:/dev/bus/usb:rw  # USB总线访问
+      - /sys:/sys:ro
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw  # X11 socket
+    
+    # 环境变量
+    environment:
+      # - http_proxy=http://192.168.0.100:7890
+      # - https_proxy=http://192.168.0.100:7890
+      - DISPLAY=:0
+      - QT_X11_NO_MITSHM=1
+      - XAUTHORITY=/tmp/.X11-unix
+      # OpenGL 相关
+      - LIBGL_ALWAYS_INDIRECT=0
+      - LIBGL_ALWAYS_SOFTWARE=0
+      # 添加 SDK 相关环境变量
+      - MVCAM_SDK_PATH=/opt/MVS
+      - LD_LIBRARY_PATH=/opt/MVS/lib/64:/opt/MVS/lib/32:$LD_LIBRARY_PATH
+
+    # 保持容器运行
+    stdin_open: true
+    tty: true
+
+    # 重启策略
+    restart: unless-stopped
+    
+    # 工作目录
+    working_dir: /root/ros2_ws
+    
